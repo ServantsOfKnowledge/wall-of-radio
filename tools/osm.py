@@ -65,6 +65,10 @@ def fetch(flt):
     return got, skipped
 
 
+def inside(r, boxes):
+    return any(s <= r[1] < n and w <= r[2] < e for s, w, n, e in boxes)
+
+
 def grid(points):
     g = {}
     for p in points:
@@ -109,6 +113,10 @@ def main(wall, out):
     onmap = {r[4] for r in world} | {a['wikidata'] for a in hand if a.get('wikidata')}
     elements, skipped = fetch(cfg['filter'])
     rows = scout(elements, known, onmap, cfg)
+    try:  # boxes Overpass did not answer this week keep last week's finds
+        rows += [r for r in json.load(open(out))[wall] if inside(r, skipped)]
+    except (OSError, KeyError, ValueError):
+        pass
     print(len(elements), 'OSM elements,', len(rows), 'new,', len(skipped), 'boxes skipped', skipped, file=sys.stderr)
     assert len(rows) >= cfg['min'], f'only {len(rows)} new OSM places: refusing to overwrite'
     json.dump({'source': 'OpenStreetMap contributors (ODbL)', 'link': 'https://www.openstreetmap.org/copyright', 'retrieved': date.today().isoformat(), 'count': len(rows), 'skipped': skipped,
@@ -127,6 +135,7 @@ if __name__ == '__main__':
         assert [(r[4], r[5]) for r in got] == [('osm/node/2', 'secondhand')], got
         r = scout([{'type': 'node', 'id': 5, 'lat': 1, 'lon': 1, 'tags': {'name': 'Radio Mirchi'}}, {'type': 'node', 'id': 6, 'lat': 2, 'lon': 2, 'tags': {'name': 'Campus Radio 90.4'}}], [], set(), WALLS['radio'])
         assert [(x[4], x[5]) for x in r] == [('osm/node/6', 'campus')], r
+        assert inside(['x', 5, 5], [[0, 0, 20, 30]]) and not inside(['x', 25, 5], [[0, 0, 20, 30]])
         print('ok')
     else:
         main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else f'data/osm-{sys.argv[1]}.json')
