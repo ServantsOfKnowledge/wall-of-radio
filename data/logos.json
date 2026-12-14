@@ -1,1 +1,74 @@
-{}
+{
+"3cr": {
+"from": "https://www.3cr.org.au/themes/custom/threecr/favicon.ico",
+"src": "assets/logos/3cr.ico"
+},
+"5uv": {
+"from": "https://icons.duckduckgo.com/ip3/radioadelaide.org.au.ico",
+"src": "assets/logos/5uv.webp"
+},
+"caama": {
+"from": "https://caama.com.au/assets/favicon/Favicon_256x256.png",
+"src": "assets/logos/caama.png"
+},
+"cfro": {
+"from": "https://coopradio.org/wp-content/themes/cfro-theme/assets/images/favicon.ico",
+"src": "assets/logos/cfro.ico"
+},
+"ckut": {
+"from": "https://ckut.ca/wp-content/uploads/2023/02/cropped-ckut-favicon-180x180.png",
+"src": "assets/logos/ckut.png"
+},
+"dreyeckland": {
+"from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Rdl-logo.svg/330px-Rdl-logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+"src": "assets/logos/dreyeckland.png"
+},
+"kboo": {
+"from": "https://kboo.fm/sites/default/files/favicons/apple-touch-icon-152x152.png",
+"src": "assets/logos/kboo.png"
+},
+"kpfa": {
+"from": "https://kpfa.org/app/uploads/2025/03/cropped-KPFA-logo-180x180.png",
+"src": "assets/logos/kpfa.png"
+},
+"kuyi": {
+"from": "https://static.wixstatic.com/media/bad030_073424449e6540ca923efef65e1c5fe7%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/bad030_073424449e6540ca923efef65e1c5fe7%7Emv2.png",
+"src": "assets/logos/kuyi.png"
+},
+"latribu": {
+"from": "https://fmlatribu.com/favicon.webp",
+"src": "assets/logos/latribu.webp"
+},
+"libertaire": {
+"from": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Radio_Libertaire_logo.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled",
+"src": "assets/logos/libertaire.png"
+},
+"nearfm": {
+"from": "https://nearfm.ie/wp-content/uploads/2024/11/cropped-NearFav-180x180.png",
+"src": "assets/logos/nearfm.png"
+},
+"popolare": {
+"from": "https://www.radiopopolare.it/icon.png?icon.43d1dm2_g8c_n.png",
+"src": "assets/logos/popolare.png"
+},
+"resonance": {
+"from": "https://www.resonancefm.com/assets/favicon.ico",
+"src": "assets/logos/resonance.ico"
+},
+"sagarmatha": {
+"from": "https://freebie.b-cdn.net/img/01-10-2026/icon-mpocas-situs-resmi.webp",
+"src": "assets/logos/sagarmatha.webp"
+},
+"student": {
+"from": "https://radiostudent.si/sites/default/files/favicon_3.ico",
+"src": "assets/logos/student.ico"
+},
+"wfmu": {
+"from": "https://wfmu.org/favicon.ico",
+"src": "assets/logos/wfmu.ico"
+},
+"wwoz": {
+"from": "https://www.wwoz.org/sites/default/files/favicons-bw/apple-touch-icon-180x180.png",
+"src": "assets/logos/wwoz.png"
+}
+}
