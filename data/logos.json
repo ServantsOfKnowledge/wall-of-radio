@@ -31,6 +31,10 @@
 "from": "https://carversdeliandbbq.com/restaurant-menu/assets/favicon-opazeus.png",
 "src": "assets/logos/kili.png"
 },
+"koori": {
+"from": "https://icons.duckduckgo.com/ip3/kooriradio.com.ico",
+"src": "assets/logos/koori.png"
+},
 "kpfa": {
 "from": "https://kpfa.org/app/uploads/2025/03/cropped-KPFA-logo-180x180.png",
 "src": "assets/logos/kpfa.png"
@@ -40,7 +44,7 @@
 "src": "assets/logos/kuyi.png"
 },
 "latribu": {
-"from": "https://fmlatribu.com/favicon.webp",
+"from": "https://icons.duckduckgo.com/ip3/fmlatribu.com.ico",
 "src": "assets/logos/latribu.webp"
 },
 "libertaire": {
