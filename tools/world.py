@@ -12,8 +12,8 @@ from datetime import date
 
 WALLS = {
     'bookshops': {
-        'roots': ['bookstore', 'bookshop', 'independent bookstore', 'antiquarian bookshop', 'second-hand bookshop'],
-        'min': 1000,
+        'roots': ['bookstore', 'bookshop', 'book shop', 'book store', 'bookseller', 'independent bookstore', 'antiquarian bookshop', 'second-hand bookshop', 'used bookstore'],
+        'min': 100,  # Wikidata knows few bookshops; OpenStreetMap is the main layer
         'kinds': [('secondhand', r'second|used|antiquar|antikvar|bouquin|libreria antiquaria|old book|rare'), ('comics', r'comic|manga|bande'),
                   ('children', r'child|kinder|enfant|infantil|ragazzi'), ('cafe', r'caf[eé]|coffee|tea'), ('street', r'market|bazaar|stall|bouquiniste'),
                   ('specialist', r'poetry|travel|map|art|music|feminist|radical|religious|christian|islamic|catholic|university|academic|law|medical'),
@@ -24,7 +24,7 @@ WALLS = {
     },
     'radio': {
         'roots': ['community radio', 'community radio station', 'campus radio', 'college radio', 'student radio', 'free radio'],
-        'min': 300,
+        'min': 50,
         'kinds': [('campus', r'campus|college|student|universit'), ('indigenous', r'indigenous|aboriginal|first nations|native|tribal'),
                   ('rural', r'rural|farm|village'), ('listener', r'free radio|listener|freies'), ('community', r'community')],
         'drop': r'^$',
@@ -72,7 +72,7 @@ def keep(name, parents, cfg):
 def main(wall, out):
     cfg = WALLS[wall]
     labels = ' '.join(f'"{l}"@en' for l in cfg['roots'])
-    roots = {qid(b['r']['value']) for b in sparql(f'SELECT DISTINCT ?r WHERE {{ VALUES ?l {{ {labels} }} ?r rdfs:label ?l ; wdt:P279 [] . }}')}
+    roots = {qid(b['r']['value']) for b in sparql(f'SELECT DISTINCT ?r WHERE {{ VALUES ?l {{ {labels} }} ?r rdfs:label ?l . FILTER EXISTS {{ ?x wdt:P31 ?r }} }}')}
     assert roots, 'no root class found by label'
     values = ' '.join('wd:' + r for r in roots)
     classes = {qid(b['c']['value']): b.get('cLabel', {}).get('value', '') for b in sparql(
