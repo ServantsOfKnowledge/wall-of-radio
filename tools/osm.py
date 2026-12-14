@@ -113,8 +113,10 @@ def main(wall, out):
     onmap = {r[4] for r in world} | {a['wikidata'] for a in hand if a.get('wikidata')}
     elements, skipped = fetch(cfg['filter'])
     rows = scout(elements, known, onmap, cfg)
-    try:  # boxes Overpass did not answer this week keep last week's finds
-        rows += [r for r in json.load(open(out))[wall] if inside(r, skipped)]
+    try:  # boxes Overpass did not answer this week keep last week's finds; a sharp drop (a half-answered query) keeps them all
+        before = json.load(open(out))[wall]
+        ids = {r[4] for r in rows}
+        rows += [r for r in before if r[4] not in ids and (inside(r, skipped) or len(rows) < 0.8 * len(before))]
     except (OSError, KeyError, ValueError):
         pass
     print(len(elements), 'OSM elements,', len(rows), 'new,', len(skipped), 'boxes skipped', skipped, file=sys.stderr)
